@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoplay Música</title>
+  <style>
+    body {
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <audio id="musica" autoplay muted>
+    <source src="Ava Max - Sweet But Psycho (Lyrics) - Majestic Sounds.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script>
+    const audio = document.getElementById("musica");
+    audio.play().then(() => {
+      setTimeout(() => {
+        audio.muted = false;
+      }, 1000);
+    }).catch(err => {
+      console.log("Autoplay bloqueado:", err);
+    });
+  </script>
+</body>
+</html>
